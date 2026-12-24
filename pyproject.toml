@@ -1,14 +1,9 @@
 [project]
 name = "brain-spark"
-version = "0.1.0"
-description = "Two-stage research-then-teach pipeline in Python using Ollama to turn any question into a clear, memorable lesson"
+version = "0.1.1"
+description = "Terminal AI tutor in Python"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "pytest>=9.1.1",
-    "requests>=2.32.5,<3",
+    "anthropic==1.14.0",
 ]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-q"

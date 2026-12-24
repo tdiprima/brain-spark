@@ -1,95 +1,67 @@
-# brain-spark 🧠 ✨
+# brain-spark
 
-An interactive CLI that researches any topic using a local LLM, then explains it back to you like an enthusiastic professor.
+A tutor in your terminal. Give it a question or a topic and it teaches you through a short back-and-forth conversation, so you understand the idea instead of memorizing a definition.
 
-## Reading Wikipedia at midnight isn't learning
+## Why use it
 
-You look something up. You get a wall of jargon, dry facts, and zero context for why it matters. Ten minutes later you've retained nothing. The information was technically correct but pedagogically useless — no connections to things you already know, no "oh wow" moment, no reason to care.
+- It explains in plain words and builds the idea step by step.
+- It opens with the problem the idea solves, then asks you a question.
+- If you say you are lost, it slows down and tries a different angle.
 
-## A teacher in your terminal
+## Quick start
 
-Brain-spark runs a two-stage AI pipeline locally on your machine:
-
-1. **Research** — queries Ollama for concise, factual information on your topic
-2. **Teach** — a second pass transforms those facts into a lesson: real-life analogies, comparisons to similar concepts, and a tone that makes you want to keep reading
-
-The output is saved as a clean markdown file with an auto-generated name. Token limits at each stage prevent context window overflow, so lessons never cut off mid-sentence.
-
-It remembers your name between sessions and greets you personally. Colored terminal output keeps the interaction visually clear.
-
-## Example
-
-```
-╔══════════════════════════════════╗
-║   🔬 Research Agent Pipeline 🔬  ║
-╚══════════════════════════════════╝
-
-Welcome back, Alex!
-
-Alright Alex, what do you want to learn about?
-  Topic or question: How do black holes form?
-
-  Researching...
-  Teaching...
-
-  Written to: stellar-collapse.md
-
-  Done! :)
-```
-
-The resulting `stellar-collapse.md` contains a markdown lesson covering formation mechanics, real-world scale comparisons, contrast with neutron stars, and a closing mind-blowing fact.
-
-## Usage
-
-**Prerequisites**
-
-- Python 3.13+
-- [Ollama](https://ollama.com) running locally
-- The `gemma4:latest` model pulled (`ollama pull gemma4:latest`)
-
-**Install and run**
+**You need:** Python 3.10 or newer, an internet connection, and a Claude API account with credit.
 
 ```bash
-pip install requests
-python research_agent.py
+cd brain-spark
+pip install -r requirements.txt
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+python3 teach.py "why is the sky blue?"
 ```
 
-On first run, it asks your name and saves it to `~/.config/brain-spark/user_profile.json`. Every run after that, it greets you by name and jumps straight to the topic prompt.
+## How to use it
 
-**Configuration**
+| You want | Command |
+|---|---|
+| Ask a question | `python3 teach.py "why is the sky blue?"` |
+| Learn a topic | `python3 teach.py entropy` |
+| Be asked what to learn | `python3 teach.py` |
+| Leave | type `quit`, or press Ctrl-D |
 
-Set environment variables to override defaults — no file editing required:
+At the `you >` prompt, answer the tutor's question in your own words. Wrong answers are fine. You can also type "I don't get it".
 
-| Variable | Default | Description |
-|---|---|---|
-| `OLLAMA_URL` | `http://localhost:11434/api/generate` | Ollama endpoint |
-| `OLLAMA_MODEL` | `gemma4:latest` | Model to use |
-| `BRAIN_SPARK_PROFILE` | `~/.config/brain-spark/user_profile.json` | Path to saved profile |
+## What success looks like
 
-```bash
-OLLAMA_MODEL=gemma4:latest python research_agent.py
-```
-
-## Project structure
+Text starts appearing within a few seconds. Each turn is a short explanation, sometimes with a small text diagram, that ends with a question for you. Then you see:
 
 ```
-research_agent.py   # Entry point — orchestration and display only
-pipeline.py         # Research → teach → filename → write pipeline
-ollama_client.py    # Ollama HTTP transport with typed exceptions
-user_profile.py     # User profile storage and retrieval
-config.py           # Configuration from environment variables
+you >
 ```
 
-## Testing
+## Where the results are
 
-```sh
-python3 -m pytest
-```
+On screen only. **Nothing is saved.** When you quit, the conversation is gone. Copy anything you want to keep from the terminal.
 
-## Check model
+## Watch out for
 
-```sh
-curl http://localhost:11434/api/generate -d '{"model":"gemma4:latest","prompt":"hello","stream":false}'
-```
+- **It costs money.** Every turn is a paid API call, and long sessions cost more per turn because the whole conversation is sent each time.
+- **It can be wrong.** No second check is run on the explanations. Verify anything important.
+- **Your text leaves your machine.** What you type goes to Anthropic's API. Do not enter confidential information.
+- **Data retention.** The default model, `claude-opus-5-6`, requires 30-day data retention on your API organization.
+- **Fallback model.** If the model declines a request, the API retries it on a different model.
 
-<br>
+## If something goes wrong
+
+| Message | What to do |
+|---|---|
+| `Not signed in.` | Run `ant auth login`, or set `ANTHROPIC_API_KEY` |
+| `[rate limited ...]` | Wait a moment, then send your message again |
+| `[network error ...]` | Check your connection, then send again |
+| `[API error ...]` | Read the code and message shown, then send again |
+| `[the model declined that one ...]` | Rephrase |
+
+After any of these except `Not signed in.`, the session keeps running.
+
+## More detail
+
+[HOW_IT_WORKS.md](HOW_IT_WORKS.md) explains what happens inside, step by step, and where to change the model.
