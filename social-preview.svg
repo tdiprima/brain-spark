@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a1c9c"/>
+      <stop offset="0.5" stop-color="#d6349a"/>
+      <stop offset="1" stop-color="#ff9f43"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff59d" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#fff59d" stop-opacity="0"/>
+    </radialGradient>
+    <g id="lobes">
+      <circle cx="232" cy="262" r="68"/>
+      <circle cx="305" cy="232" r="74"/>
+      <circle cx="380" cy="258" r="68"/>
+      <circle cx="198" cy="330" r="62"/>
+      <circle cx="412" cy="328" r="64"/>
+      <circle cx="240" cy="394" r="62"/>
+      <circle cx="312" cy="408" r="66"/>
+      <circle cx="380" cy="388" r="60"/>
+      <circle cx="305" cy="320" r="100"/>
+    </g>
+    <path id="star" d="M0,-16 L4.5,-4.5 L16,0 L4.5,4.5 L0,16 L-4.5,4.5 L-16,0 L-4.5,-4.5 Z"/>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+
+  <!-- confetti -->
+  <g fill="#ffe14d">
+    <use xlink:href="#star" transform="translate(96,92) scale(1.5)"/>
+    <use xlink:href="#star" transform="translate(1170,110) scale(1.8)"/>
+    <use xlink:href="#star" transform="translate(560,560) scale(1.1)"/>
+  </g>
+  <g fill="#5ef2ff">
+    <use xlink:href="#star" transform="translate(520,84)"/>
+    <use xlink:href="#star" transform="translate(88,540) scale(1.3)"/>
+    <use xlink:href="#star" transform="translate(1040,60) scale(0.8)"/>
+  </g>
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="170" cy="150" r="7"/>
+    <circle cx="470" cy="520" r="9"/>
+    <circle cx="640" cy="70" r="6"/>
+    <circle cx="930" cy="580" r="8"/>
+    <circle cx="1236" cy="200" r="7"/>
+    <circle cx="60" cy="330" r="6"/>
+  </g>
+  <g fill="none" stroke-width="7" stroke-linecap="round">
+    <path d="M700,560 q14,-22 28,0 t28,0 t28,0" stroke="#5ef2ff"/>
+    <path d="M880,64 q14,-22 28,0 t28,0 t28,0" stroke="#ffe14d"/>
+    <path d="M130,440 q12,-20 24,0 t24,0" stroke="#7dffb0"/>
+  </g>
+  <g fill="#7dffb0">
+    <rect x="1100" y="590" width="18" height="18" rx="4" transform="rotate(20 1109 599)"/>
+    <rect x="420" y="70" width="16" height="16" rx="4" transform="rotate(-18 428 78)"/>
+  </g>
+
+  <!-- brain -->
+  <circle cx="305" cy="320" r="250" fill="url(#glow)"/>
+  <use xlink:href="#lobes" fill="#2a1055" stroke="#2a1055" stroke-width="20"/>
+  <use xlink:href="#lobes" fill="#ff8ec7"/>
+  <g fill="none" stroke="#e0559f" stroke-width="9" stroke-linecap="round">
+    <path d="M196,278 q30,-30 62,-6"/>
+    <path d="M176,348 q34,-22 58,10"/>
+    <path d="M218,420 q26,-34 60,-12"/>
+    <path d="M352,214 q40,-8 56,30"/>
+    <path d="M398,300 q34,6 40,40"/>
+    <path d="M356,420 q34,8 52,-22"/>
+    <path d="M262,212 q24,-18 50,-4"/>
+  </g>
+
+  <!-- spark rays -->
+  <g stroke="#ffe14d" stroke-width="10" stroke-linecap="round">
+    <line x1="305" y1="112" x2="305" y2="72"/>
+    <line x1="452" y1="170" x2="482" y2="142"/>
+    <line x1="158" y1="170" x2="128" y2="142"/>
+    <line x1="506" y1="320" x2="546" y2="320"/>
+    <line x1="104" y1="320" x2="64" y2="320"/>
+    <line x1="452" y1="474" x2="482" y2="502"/>
+    <line x1="158" y1="474" x2="128" y2="502"/>
+  </g>
+
+  <!-- bolt -->
+  <polygon points="338,176 236,338 298,338 262,472 392,296 326,296 372,176"
+           fill="#ffe14d" stroke="#2a1055" stroke-width="12" stroke-linejoin="round"/>
+
+  <!-- text -->
+  <g font-family="'Avenir Next','Helvetica Neue',Helvetica,Arial,sans-serif">
+    <text x="600" y="262" font-size="100" font-weight="800" fill="#2a1055" opacity="0.35">brain-spark</text>
+    <text x="594" y="256" font-size="100" font-weight="800" fill="#ffffff">brain-spark</text>
+    <text x="598" y="324" font-size="40" font-weight="700" fill="#ffe14d">Know the bird, not just its name.</text>
+    <text x="598" y="372" font-size="27" font-weight="500" fill="#ffffff">A terminal tutor: first principles, story, empathy.</text>
+  </g>
+
+  <!-- terminal -->
+  <rect x="598" y="416" width="640" height="112" rx="18" fill="#1d0b3a" opacity="0.92"/>
+  <circle cx="626" cy="442" r="7" fill="#ff5f57"/>
+  <circle cx="650" cy="442" r="7" fill="#ffbd2e"/>
+  <circle cx="674" cy="442" r="7" fill="#28c840"/>
+  <text x="624" y="496" font-family="Menlo,Monaco,monospace" font-size="24" fill="#7dffb0">$ <tspan fill="#ffffff">python3 teach.py</tspan> <tspan fill="#ffe14d">"why is the sky blue?"</tspan></text>
+</svg>
