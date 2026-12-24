@@ -1,4 +1,4 @@
-# brain-spark
+# brain-spark 🧠 ⚡️ 
 
 A tutor in your terminal. Give it a question or a topic and it teaches you through a short back-and-forth conversation, so you understand the idea instead of memorizing a definition.
 
@@ -14,8 +14,8 @@ A tutor in your terminal. Give it a question or a topic and it teaches you throu
 
 ```bash
 cd brain-spark
-pip install -r requirements.txt
-ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+uv sync
+# set ANTHROPIC_API_KEY
 python3 teach.py "why is the sky blue?"
 ```
 
@@ -54,7 +54,7 @@ On screen only. **Nothing is saved.** When you quit, the conversation is gone. C
 
 | Message | What to do |
 |---|---|
-| `Not signed in.` | Run `ant auth login`, or set `ANTHROPIC_API_KEY` |
+| `Not signed in.` | Set `ANTHROPIC_API_KEY` |
 | `[rate limited ...]` | Wait a moment, then send your message again |
 | `[network error ...]` | Check your connection, then send again |
 | `[API error ...]` | Read the code and message shown, then send again |
@@ -62,6 +62,4 @@ On screen only. **Nothing is saved.** When you quit, the conversation is gone. C
 
 After any of these except `Not signed in.`, the session keeps running.
 
-## More detail
-
-[HOW_IT_WORKS.md](HOW_IT_WORKS.md) explains what happens inside, step by step, and where to change the model.
+<br>
