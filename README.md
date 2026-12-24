@@ -1,6 +1,12 @@
-# brain-spark 🧠 ⚡️ 
+# brain-spark 🧠⚡️ 
 
 A tutor in your terminal. Give it a question or a topic and it teaches you through a short back-and-forth conversation, so you understand the idea instead of memorizing a definition.
+
+## Why not just ask at claude.ai?
+
+Ask a chat assistant a question and it answers it. You read the answer, nod, and forget it by next week. That is the right tool when you need a fact.
+
+This script is for when you want the idea to stick. Its instructions tell the model to hold the answer back, show you the problem first, and make you predict and explain in your own words before it moves on. The effort of producing an answer is what makes it stay.
 
 ## Why use it
 
