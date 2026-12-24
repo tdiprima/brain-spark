@@ -8,6 +8,8 @@ Ask a chat assistant a question and it answers it. You read the answer, nod, and
 
 This script is for when you want the idea to stick. Its instructions tell the model to hold the answer back, show you the problem first, and make you predict and explain in your own words before it moves on. The effort of producing an answer is what makes it stay.
 
+We aren't talking about a basic chatbot, here.  This is a cognitive architecture, simulating the perfect, infinitely patient teacher.
+
 ## Why use it
 
 - It explains in plain words and builds the idea step by step.
